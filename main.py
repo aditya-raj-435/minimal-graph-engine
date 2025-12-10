@@ -276,3 +276,16 @@ async def list_registered_nodes():
         "count": len(node_functions)
     }
 
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for monitoring."""
+    return {
+        "status": "healthy",
+        "service": "Minimal Graph Engine API",
+        "version": "1.0.0",
+        "graphs_count": len(engine.graphs),
+        "runs_count": len(engine.runs),
+        "registered_nodes": len(node_functions)
+    }
+
